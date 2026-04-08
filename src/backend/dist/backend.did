@@ -1,0 +1,86 @@
+type TrimVariant = 
+ record {
+   description: text;
+   features: vec text;
+   id: TrimId;
+   modelId: ModelId;
+   name: text;
+   priceModifier: nat;
+ };
+type TrimId = nat;
+type Timestamp = int;
+type ModelSpecs = 
+ record {
+   acceleration: text;
+   drivetrain: text;
+   engine: text;
+   fuelType: text;
+   horsepower: nat;
+   topSpeed: text;
+   torque: text;
+   transmission: text;
+ };
+type ModelId = nat;
+type ColorVariant = 
+ record {
+   hexCode: text;
+   id: ColorId;
+   imageUrl: text;
+   modelId: ModelId;
+   name: text;
+ };
+type ColorId = nat;
+type BookingStatus = 
+ variant {
+   cancelled;
+   completed;
+   confirmed;
+   pending;
+ };
+type BookingRequest = 
+ record {
+   address: text;
+   colorId: ColorId;
+   customerName: text;
+   email: text;
+   modelId: ModelId;
+   phone: text;
+   preferredDate: text;
+   trimId: TrimId;
+ };
+type BookingId = nat;
+type Booking = 
+ record {
+   address: text;
+   colorId: ColorId;
+   createdAt: Timestamp;
+   customerId: principal;
+   customerName: text;
+   email: text;
+   id: BookingId;
+   modelId: ModelId;
+   phone: text;
+   preferredDate: text;
+   status: BookingStatus;
+   trimId: TrimId;
+ };
+type BmwModel = 
+ record {
+   basePrice: nat;
+   category: text;
+   description: text;
+   id: ModelId;
+   imageUrls: vec text;
+   name: text;
+   series: text;
+   specs: ModelSpecs;
+ };
+service : {
+  cancelBooking: (id: BookingId) -> (bool);
+  createBooking: (request: BookingRequest) -> (BookingId);
+  getModel: (id: ModelId) -> (opt BmwModel) query;
+  getModelColors: (modelId: ModelId) -> (vec ColorVariant) query;
+  getModelTrims: (modelId: ModelId) -> (vec TrimVariant) query;
+  getModels: () -> (vec BmwModel) query;
+  getMyBookings: () -> (vec Booking) query;
+}

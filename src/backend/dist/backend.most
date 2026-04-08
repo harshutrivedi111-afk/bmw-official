@@ -1,0 +1,98 @@
+// Version: 1.0.0
+type BmwModel__652046989 =
+  {
+    basePrice : Nat;
+    category : Text;
+    description : Text;
+    id : ModelId__885006913;
+    imageUrls : [Text];
+    name : Text;
+    series : Text;
+    specs : ModelSpecs__338891079
+  };
+type BookingId__572944220 = Nat;
+type BookingId__892708521 = BookingId__572944220;
+type BookingStatus__10176221 = {#cancelled; #completed; #confirmed; #pending};
+type Booking__628731632 =
+  {
+    address : Text;
+    colorId : ColorId__784373240;
+    createdAt : Timestamp__1016684092;
+    customerId : Principal;
+    customerName : Text;
+    email : Text;
+    id : BookingId__892708521;
+    modelId : ModelId__992761604;
+    phone : Text;
+    preferredDate : Text;
+    status : BookingStatus__10176221;
+    trimId : TrimId__202958013
+  };
+type ColorId__70146761 = Nat;
+type ColorId__768107362 = ColorId__70146761;
+type ColorId__784373240 = ColorId__70146761;
+type ColorVariant__346335704 =
+  {
+    hexCode : Text;
+    id : ColorId__768107362;
+    imageUrl : Text;
+    modelId : ModelId__885006913;
+    name : Text
+  };
+type ModelId__352750312 = Nat;
+type ModelId__885006913 = ModelId__352750312;
+type ModelId__992761604 = ModelId__352750312;
+type ModelSpecs__338891079 =
+  {
+    acceleration : Text;
+    drivetrain : Text;
+    engine : Text;
+    fuelType : Text;
+    horsepower : Nat;
+    topSpeed : Text;
+    torque : Text;
+    transmission : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__1016684092 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type TrimId__1001229494 = Nat;
+type TrimId__202958013 = TrimId__1001229494;
+type TrimId__396839734 = TrimId__1001229494;
+type TrimVariant__288489574 =
+  {
+    description : Text;
+    features : [Text];
+    id : TrimId__396839734;
+    modelId : ModelId__885006913;
+    name : Text;
+    priceModifier : Nat
+  };
+actor {
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Booking__628731632]];
+      var elementIndex : Nat__490723111
+    };
+  stable colors :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ColorVariant__346335704]];
+      var elementIndex : Nat__490723111
+    };
+  stable models :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BmwModel__652046989]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextBookingId : {var val : Nat};
+  stable trims :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TrimVariant__288489574]];
+      var elementIndex : Nat__490723111
+    }
+};

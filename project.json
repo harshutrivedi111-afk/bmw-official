@@ -1,0 +1,20 @@
+{
+  "overview": "An official BMW website where customers can explore the full lineup of models, customize their car with color and variant options, and submit booking requests — all in one polished experience.",
+  "features": [
+    "BMW model catalog with images and specs",
+    "Car configurator with color swatches and trim variants",
+    "Booking form with confirmation and history",
+    "Customer login via Internet Identity",
+    "Responsive design for mobile and desktop"
+  ],
+  "category": "automotive",
+  "tags": [
+    "bmw",
+    "car",
+    "configurator",
+    "booking",
+    "automotive",
+    "showcase"
+  ],
+  "last_updated": "2026-04-08T18:13:25.753Z"
+}
